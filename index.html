@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary-color: #D1A73E; /* Dorado del logo */
+            --primary-dark: #B58E2E; /* Dorado oscuro */
+            --secondary-color: #F4F5F7; /* Gris claro */
+            --text-color: #3C434C; /* Gris oscuro del logo */
+            --text-light: #5D6A75; /* Gris más claro para texto secundario */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-light);
+            
+            /* Background Image Setup for Elegance and Professionalism */
+            /* Se añade un degradado transparente (overlay) usando el color secundario (F4F5F7) con 80% de opacidad.
+               Esto asegura que la imagen de fondo sea una textura sutil y no distraiga de los contenidos. */
+            background-image: 
+                linear-gradient(rgba(244, 245, 247, 0.8), rgba(244, 245, 247, 0.8)), 
+                url('https://i.ibb.co/yc5gDmJ7/LOG1.png');
+            background-color: var(--secondary-color); /* Color de fallback */
+            background-repeat: no-repeat;
+            background-size: cover; /* Escala la imagen para cubrir todo el viewport */
+            background-attachment: fixed; /* Mantiene la imagen fija al hacer scroll */
+            background-position: center center;
+        }
+
+        /* Se remueve la clase de Tailwind en el body para que el background-image CSS pueda dominar */
+        .bg-\[var\(--secondary-color\)\] {
+            background-color: transparent !important; 
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body> 
+
+    <div id="notification-box" class="fixed bottom-4 right-4 bg-[var(--text-color)] text-white px-6 py-4 rounded-lg shadow-lg hidden transition-opacity duration-300">
+        <p id="notification-message" class="text-sm"></p>
+    </div>
+
+<header class="bg-white shadow-sm sticky top-0 z-50">
+  <nav class="container mx-auto px-4 py-4 flex flex-col items-center space-y-4">
+    
+    <a href="#" class="flex flex-col items-center space-y-2">
+      <img src="https://i.ibb.co/NdtQQ9Sv/logo-copecreo-png.png" alt="Logotipo de COPECREO, R.L." class="h-16 w-auto" onerror="this.src='https://placehold.co/100x40/3C434C/F4F5F7?text=COPECREO'">
+    </a>
+    
+    <div class="hidden md:flex justify-center space-x-8 text-[var(--text-light)] font-medium">
+      <a href="#" onclick="showSection('inicio')" class="hover:text-[var(--primary-color)] transition-colors uppercase">Inicio</a>
+      <a href="#" onclick="showSection('servicios')" class="hover:text-[var(--primary-color)] transition-colors uppercase">Servicios</a>
+      <a href="#" onclick="showSection('sobre-nosotros')" class="hover:text-[var(--primary-color)] transition-colors uppercase">Sobre Nosotros</a>
+      <a href="#" onclick="showSection('beneficios')" class="hover:text-[var(--primary-color)] transition-colors uppercase">Beneficios</a>
+      <a href="#" onclick="showSection('como-asociarse')" class="hover:text-[var(--primary-color)] transition-colors uppercase">¿Cómo asociarse?</a>
+      <a href="#" onclick="showSection('contacto')" class="hover:text-[var(--primary-color)] transition-colors uppercase">Contacto</a>
+    </div>
+
+    <button id="mobile-menu-button" class="md:hidden p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+      <svg class="w-6 h-6 text-[var(--text-color)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="hidden md:hidden bg-white shadow-sm pb-4">
+    <nav class="flex flex-col items-center space-y-4 text-[var(--text-light)] font-medium">
+      <a href="#" onclick="showSection('inicio')" class="block w-full text-center py-2 hover:bg-gray-100 transition-colors uppercase">Inicio</a>
+      <a href="#" onclick="showSection('servicios')" class="block w-full text-center py-2 hover:bg-gray-100 transition-colors uppercase">Servicios</a>
+      <a href="#" onclick="showSection('sobre-nosotros')" class="block w-full text-center py-2 hover:bg-gray-100 transition-colors uppercase">Sobre Nosotros</a>
+      <a href="#" onclick="showSection('beneficios')" class="block w-full text-center py-2 hover:bg-gray-100 transition-colors uppercase">Beneficios</a>
+      <a href="#" onclick="showSection('como-asociarse')" class="block w-full text-center py-2 hover:bg-gray-100 transition-colors uppercase">¿Cómo asociarse?</a>
+      <a href="#" onclick="showSection('contacto')" class="block w-full text-center py-2 hover:bg-gray-100 transition-colors uppercase">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+    <main>
+        <section id="inicio" class="relative bg-[var(--primary-color)] text-white py-24 text-center overflow-hidden rounded-b-3xl shadow-xl">
+            <div class="absolute inset-0 bg-gradient-to-br from-[var(--primary-dark)] to-[var(--primary-color)] opacity-90"></div>
+            <div class="container mx-auto px-4 relative z-10">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 animate-fadeInUp">¡Tu futuro financiero empieza aquí! </h1>
+                <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8 opacity-90 animate-fadeInUp delay-200">
+                    Creamos oportunidades financieras justas, impulsamos sueños y fortalecemos el espíritu empresarial.                        
+                </p>
+                <a href="#" onclick="showSection('contacto')" class="inline-block bg-white text-[var(--primary-color)] font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-200 transition-transform transform hover:scale-105">
+                    Únete a nosotros
+                </a>
+            </div>
+        </section>
+
+        <section id="como-asociarse" class="py-20 bg-[var(--secondary-color)] text-center hidden">
+          <div class="container mx-auto px-4 max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-[var(--primary-dark)] mb-6">
+              ¿Cómo asociarse?
+            </h2>
+            <p class="text-lg text-[var(--text-light)] mb-10 leading-relaxed">
+              Ser parte de COPECREO es dar el primer paso hacia un futuro financiero justo, solidario y lleno de oportunidades. Asociarte es fácil, rápido y con respaldo chapín.
+            </p>
+            <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-[var(--primary-color)] text-left">
+              <h3 class="text-2xl font-semibold text-[var(--primary-dark)] mb-4 text-center">Requisitos para asociarte</h3>
+              <ul class="list-disc list-inside text-gray-700 text-base space-y-2">
+                <li><strong>DPI vigente</strong> (Documento Personal de Identificación)</li>
+                <li><strong>Recibo de luz</strong> reciente (para validar dirección)</li>
+                <li><strong>Q100 de apertura</strong> como aporte inicial</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="servicios" class="py-20 bg-[var(--secondary-color)] hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Nuestros Servicios</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div id="ahorro-card" onclick="showSection('ahorro-details-section')" class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2 cursor-pointer">
+                        <div class="mb-4">
+                            <img src="https://i.ibb.co/yBGNSTb0/1.png" alt="Ahorros" class="h-20 mx-auto">
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Ahorros</h3>
+                        <p class="text-gray-600 text-center">Haz crecer tu dinero con cuentas de ahorro con tasas de interés competitivas y sin comisiones ocultas.</p>
+                    </div>
+
+                    <div onclick="showSection('creditos-details-section')" class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2 cursor-pointer">
+                        <div class="mb-4">
+                            <img src="https://i.ibb.co/LzrHNjzg/2.png" alt="Créditos" class="h-20 mx-auto">
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Créditos</h3>
+                        <p class="text-gray-600 text-center">Financia tus proyectos con préstamos con tasas de interés justas y flexibles, diseñados para ti.</p>
+                    </div>
+
+                    <div onclick="showSection('rapi-creditos-details-section')" class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-2 cursor-pointer">
+                        <div class="mb-4">
+                            <img src="https://i.ibb.co/G4fPt7Q8/3.png" alt="Rapi-créditos" class="h-20 mx-auto">
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Rapi-créditos</h3>
+                        <p class="text-gray-600 text-center">Pequeños créditos de forma rápida para asociados, tipo “A”.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ahorro-details-section" class="py-20 bg-white hidden animate-fade-in">
+            <div class="container mx-auto px-4">
+                <button onclick="showSection('servicios')" class="mb-8 text-sm text-[var(--primary-color)] hover:underline flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Volver a Servicios
+                </button>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Detalles de Cuentas de Ahorro</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Ahorro corriente</h3>
+                        <p class="text-gray-600">Ideal para el manejo diario de tus finanzas con total libertad y sin restricciones.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Ahorro mujer</h3>
+                        <p class="text-gray-600">Diseñada para empoderar a las mujeres con beneficios exclusivos, herramientas financieras y tasas preferenciales.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Ahorro sobre préstamos</h3>
+                        <p class="text-gray-600">Ahorra mientras pagas tus préstamos y obtén beneficios adicionales para alcanzar tus metas financieras.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Ahorro programado</h3>
+                        <p class="text-gray-600">Establece una meta de ahorro y construí tu futuro paso a paso, con disciplina y respaldo institucional. ¡Cada quetzal cuenta!</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Ahorro a plazo fijo</h3>
+                        <p class="text-gray-600">Invierte tu dinero por un período determinado y obtén una tasa de interés garantizada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="creditos-details-section" class="py-20 bg-white hidden animate-fade-in">
+            <div class="container mx-auto px-4">
+                <button onclick="showSection('servicios')" class="mb-8 text-sm text-[var(--primary-color)] hover:underline flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Volver a Servicios
+                </button>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Detalles de Créditos</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Créditos agrícolas</h3>
+                        <p class="text-gray-600">Destinado a la producción, comercialización y procesamiento de vegetales, Plazo a elección, con pago único al vencimiento o intereses mensuales y capital final.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Créditos pecuarios</h3>
+                        <p class="text-gray-600">Destinado a la producción, comercialización y procesamiento de especies pecuarias, el asociado elige el plazo y puede pagar todo al vencimiento o abonar intereses mensuales y cancelar el capital al final.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Créditos empresariales</h3>
+                        <p class="text-gray-600">Destinado al fortalecimiento de iniciativas orientadas al comercio, servicio y artesanía.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Créditos para vivienda</h3>
+                        <p class="text-gray-600">Destinado a actividades relacionadas a la construcción y remodelación de viviendas.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Créditos para Compra de terreno</h3>
+                        <p class="text-gray-600">Destinado a la adquisición de bienes inmuebles.</p>
+                    </div>
+                    <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Créditos para gastos personales</h3>
+                        <p class="text-gray-600">Destinado a gastos personales de los asociados, que les permita mejorar su calidad de vida.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rapi-creditos-details-section" class="py-20 bg-white hidden animate-fade-in">
+            <div class="container mx-auto px-4">
+                <button onclick="showSection('servicios')" class="mb-8 text-sm text-[var(--primary-color)] hover:underline flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Volver a Servicios
+                </button>
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Detalles de Rapi-créditos</h2>
+                <div class="bg-[var(--secondary-color)] p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)] mx-auto max-w-2xl">
+                    <p class="text-gray-700 leading-relaxed mb-4 text-center">
+                        Los Asociados tipo “A” podrán acceder rápidamente a pequeños créditos de hasta Q10,000, siempre que cumplan con las características definidas para esta categoría:
+                    </p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Estar activo dentro de la cooperativa.</li>
+                        <li>Tener un buen récord crediticio.</li>
+                        <li>Estar solventes con la cooperativa.</li>
+                        <li>Persona de reconocida responsabilidad.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre-nosotros" class="py-20 hidden">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Sobre Nosotros</h2>
+                <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[var(--primary-color)]">
+                        <h3 class="text-2xl font-semibold mb-4 text-[var(--primary-dark)] text-center">Misión</h3>
+                        <p class="text-gray-600">
+                            Brindar servicios financieros accesibles y de calidad a nuestros asociados, para apoyar sus iniciativas empresariales que les permitan generar beneficios económicos y con ello mejorar la calidad de vida.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[var(--primary-color)]">
+                        <h3 class="text-2xl font-semibold mb-4 text-[var(--primary-dark)] text-center">Visión</h3>
+                        <p class="text-gray-600">
+                            Ser la cooperativa de confianza, comprometida con el desarrollo integral, la inclusión económica y el bienestar social, a través de soluciones financieras sostenibles y valores cooperativos.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[var(--primary-color)]">
+                        <h3 class="text-2xl font-semibold mb-4 text-[var(--primary-dark)] text-center">Valores</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li>Transparencia</li>
+                            <li>Responsabilidad</li>
+                            <li>Confianza</li>
+                            <li>Solidaridad</li>
+                            <li>Cooperación</li>
+                            <li>Compromiso</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="beneficios" class="py-20 hidden">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">¿Por qué elegirnos?</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12">
+                    Ser parte de COPECREO es sembrar confianza, cosechar bienestar, crear oportunidades y caminar juntos hacia un futuro más justo y próspero.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-2xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Tasas competitivas</h3>
+                        <p class="text-gray-600">Brindamos tasas competitivas en ahorros y préstamos, porque nuestro compromiso es impulsar el bienestar real de cada socio y su comunidad.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-2xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Decisiones democráticas</h3>
+                        <p class="text-gray-600">Cada socio tiene voz y voto en las decisiones importantes de la cooperativa, participando en un modelo financiero justo.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-[var(--primary-color)]">
+                        <h3 class="text-2xl font-semibold mb-2 text-[var(--primary-dark)] text-center">Avanzamos juntos</h3>
+                        <p class="text-gray-600">Cada logro de la cooperativa es también tuyo, compartimos beneficios, celebramos avances y enfrentamos retos con unidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-20 bg-[var(--primary-color)] text-white rounded-t-3xl shadow-xl hidden">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">¡Contacta con nosotros!</h2>
+                <p class="text-lg mb-8 opacity-90">
+                    Estamos listos para ayudarte a alcanzar tus metas financieras.
+                </p>
+                <div class="bg-white text-gray-800 p-8 rounded-xl shadow-lg max-w-lg mx-auto">
+                    <form action="https://form.jotform.com/252674921143861" method="POST" class="space-y-4">
+                        <div>
+                            <input type="text" name="name" id="name" placeholder="Nombre completo" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+                        </div>
+                        <div>
+                            <input type="email" name="email" id="email" placeholder="Correo electrónico" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+                        </div>
+                        <div>
+                            <input type="text" name="subject" id="subject" placeholder="Asunto" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]">
+                        </div>
+                        <div>
+                            <textarea name="message" id="message" placeholder="Tu mensaje..." rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)]"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-[var(--primary-color)] text-white font-bold py-3 px-6 rounded-full hover:bg-[var(--primary-dark)] transition-colors">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<footer class="bg-[var(--text-color)] text-gray-300 py-6">
+  <div class="container mx-auto px-4 text-center text-sm leading-tight space-y-2">
+    
+    <p>&copy; 2024 COPECREO, R.L. Todos los derechos reservados.</p>
+    <p>¡¡Promoviendo el espíritu empresarial!!</p>
+
+    <div class="flex justify-center space-x-2 items-center">
+      <a href="https://www.facebook.com/copecreorl" target="_blank" aria-label="Facebook">
+        <svg class="w-5 h-5 text-gray-300 hover:text-blue-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M22 12a10 10 0 10-11.5 9.9v-7h-2v-2.9h2v-2.2c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2v1.9h2.6l-.4 2.9h-2.2v7A10 10 0 0022 12z"/>
+        </svg>
+      </a>
+
+      <a href="https://www.instagram.com/copecreorl" target="_blank" aria-label="Instagram">
+        <svg class="w-5 h-5 text-gray-300 hover:text-pink-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-.5a1 1 0 100 2 1 1 0 000-2z"/>
+        </svg>
+      </a>
+
+      <a href="https://www.tiktok.com/@copecreo.rl?_t=ZM-903MeVP2db6&_r=1" target="_blank" aria-label="TikTok">
+        <svg class="w-5 h-5 text-gray-300 hover:text-black transition-colors" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2h3c.1 1.4.6 2.6 1.5 3.5S18.6 7 20 7v3c-1.6 0-3.1-.5-4.4-1.4v6.9c0 2.9-2.3 5.2-5.2 5.2S5.2 18.4 5.2 15.5 7.5 10.3 10.4 10.3c.5 0 1 .1 1.5.2v3.2c-.5-.2-1-.3-1.5-.3-1.2 0-2.2 1-2.2 2.2s1 2.2 2.2 2.2 2.2-1 2.2-2.2V2z"/>
+        </svg>
+      </a>
+
+      <a href="https://wa.me/50232675192" target="_blank" aria-label="WhatsApp">
+        <svg class="w-5 h-5 text-gray-300 hover:text-green-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20 4.5A10 10 0 003.5 17.5L2 22l4.6-1.5A10 10 0 1020 4.5zm-5.3 11.7c-.3.1-.6.2-.9.1-2.5-.6-4.3-2.4-5-4.8-.1-.3 0-.6.2-.8l1.1-1.1c.2-.2.5-.3.8-.2.3.1.6.3.7.6l.5 1.2c.1.3 0 .6-.2.8l-.6.6c.6 1.1 1.6 2 2.7 2.5l.6-.6c.2-.2.5-.3.8-.2l1.2.5c.3.1.5.4.6.7.1.3 0 .6-.2.8l-1.1 1.1z"/>
+        </svg>
+      </a>
+
+      <a href="mailto:copecreorl@gmail.com" target="_blank" aria-label="Correo">
+        <svg class="w-5 h-5 text-gray-300 hover:text-red-500 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zm0 2v.01L12 13 20 6.01V6H4zm0 2.2v9.8h16V8.2l-8 6.8-8-6.8z"/>
+        </svg>
+      </a>
+      
+      <p class="text-xs text-gray-400 leading-none ml-2">@copecreorl</p>
+    </div>
+
+    <div class="flex items-center justify-center space-x-2 text-gray-400">
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+      </svg>
+      <p class="text-xs">Oficina Central: Caserío Vasconcelos, Sector Vicente, Xajaxac, Sololá, Sololá.</p>
+    </div>
+  </div>
+</footer>
+<script>
+    // Función para mostrar una notificación
+    function showNotification(message) {
+        const notificationBox = document.getElementById('notification-box');
+        const notificationMessage = document.getElementById('notification-message');
+        
+        notificationMessage.textContent = message;
+        notificationBox.classList.remove('hidden', 'opacity-0');
+        notificationBox.classList.add('opacity-100');
+
+        setTimeout(() => {
+            notificationBox.classList.remove('opacity-100');
+            notificationBox.classList.add('opacity-0');
+            setTimeout(() => {
+                notificationBox.classList.add('hidden');
+            }, 300);
+        }, 3000);
+    }
+
+    // Función para mostrar solo una sección y ocultar el resto
+    function showSection(sectionId) {
+        const allSections = document.querySelectorAll('main > section');
+        allSections.forEach(section => {
+            section.classList.add('hidden');
+            section.classList.remove('animate-fade-in');
+        });
+        const targetSection = document.getElementById(sectionId);
+        if (targetSection) {
+            targetSection.classList.remove('hidden');
+            targetSection.classList.add('animate-fade-in');
+            // Desplazarse al inicio de la sección (opcional, mejora UX)
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        // Cierra el menú móvil si está abierto
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+        }
+    }
+
+    // Exponer las funciones al ámbito global para que los atributos 'onclick' del HTML puedan acceder a ellas
+    window.showSection = showSection;
+    window.showNotification = showNotification;
+    
+    // Manejar el menú móvil
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Ocultar el menú móvil al hacer clic en un enlace
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    });
+    
+    // Mostrar la sección de inicio al cargar la página
+    window.onload = function() {
+        showSection('inicio');
+    };
+</script>
+</body>
+</html>
